@@ -1,17 +1,12 @@
-import React from "react";
 import { portfolioData } from "@/data/portfolio";
 
 const Footer = () => {
     return (
-        <footer className="py-12 px-6 border-t border-foreground/5">
-            <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-                <p className="text-muted-foreground text-sm">
-                    © {new Date().getFullYear()} {portfolioData.name}. All rights reserved.
-                </p>
-                <div className="flex gap-8">
-                    <a href={portfolioData.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-primary transition-colors">LinkedIn</a>
-                    <a href={portfolioData.socialLinks.github} target="_blank" rel="noopener noreferrer" className="text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-primary transition-colors">GitHub</a>
-                </div>
+        <footer className="flex flex-col items-center justify-between gap-4 border-t px-4 py-8 text-xs uppercase tracking-widest text-muted-foreground md:flex-row">
+            <p>© {new Date().getFullYear()} {portfolioData.name}</p>
+            <div className="flex gap-4">
+                <a href={portfolioData.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="bracket-link">LinkedIn</a>
+                <a href={portfolioData.socialLinks.github} target="_blank" rel="noopener noreferrer" className="bracket-link">GitHub</a>
             </div>
         </footer>
     );
