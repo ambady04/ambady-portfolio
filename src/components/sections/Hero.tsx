@@ -26,7 +26,7 @@ const Hero = () => {
             </h1>
 
             <div className="relative flex flex-col gap-3 px-4 pb-5 text-xs uppercase tracking-widest sm:flex-row sm:items-end sm:justify-between">
-                <p>Backend lead &amp; DevOps / Python, Django, FastAPI</p>
+                <p>Full stack developer &amp; DevOps / Python, Django, FastAPI, Next.js</p>
                 <a href="#about" className="hover:text-primary">
                     ︾ Scroll to explore
                 </a>

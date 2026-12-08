@@ -7,7 +7,7 @@ import { portfolioData } from "@/data/portfolio";
 const { experience, skills, certifications } = portfolioData;
 
 const stats = [
-    { value: "4+", label: "Years", note: "Building backend applications with Python, Django, DRF and FastAPI." },
+    { value: "4+", label: "Years", note: "Building full stack applications with Python, Django, FastAPI, React and Next.js." },
     { value: String(experience.length), label: "Roles", note: experience.map((job) => job.company).join(" / ") },
     { value: String(Object.values(skills).flat().length), label: "Technologies", note: "Across languages, frameworks, databases and deployment tools." },
     { value: String(certifications.length), label: "Certifications", note: "Full stack, backend, frontend, DevOps and mobile development." },

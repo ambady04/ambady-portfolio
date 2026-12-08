@@ -4,7 +4,7 @@ export const portfolioData = {
   email: "ambadyanilkumar586@gmail.com",
   phone: "+91 8138853946",
   image: "/images/ambady-story.jpg",
-  summary: "Backend Lead with 4+ years of experience building scalable backend applications using Python, Django, Django REST Framework (DRF), and FastAPI. Experienced in designing RESTful APIs, PostgreSQL optimization, Docker, CI/CD, authentication systems, and deploying production applications. Currently working as Backend Lead at AlgoBiz Innovations LLP, covering server and DevOps operations.",
+  summary: "Full Stack Developer with 4+ years of experience building scalable web applications using Python, Django, Django REST Framework (DRF), FastAPI, React, and Next.js. Experienced in designing RESTful APIs, PostgreSQL optimization, Docker, CI/CD, authentication systems, and deploying production applications. Currently working as a Full Stack Developer at AlgoBiz Innovations LLP, covering server and DevOps operations.",
   socialLinks: {
     linkedin: "https://www.linkedin.com/in/ambady-mattathil/",
     github: "https://github.com/ambady04",
@@ -12,12 +12,12 @@ export const portfolioData = {
   experience: [
     {
       company: "AlgoBiz Innovations LLP",
-      role: "Backend Lead & DevOps",
+      role: "Full Stack Developer & DevOps",
       location: "Kerala, India",
       period: "May 2026 – Present",
       description: [
-        "Lead backend development across client projects using Python, Django, Django REST Framework (DRF), and FastAPI",
-        "Own backend architecture, database design, and secure RESTful API standards, including authentication and authorization",
+        "Lead development across client projects using Python, Django, Django REST Framework (DRF), and FastAPI",
+        "Own application architecture, database design, and secure RESTful API standards, including authentication and authorization",
         "Review code and guide developers to keep projects consistent, tested, and production-ready",
         "Set up and configure Linux servers on AWS EC2 with Docker, Nginx, and Gunicorn",
         "Build and maintain CI/CD pipelines and manage releases to production",
@@ -74,19 +74,19 @@ export const portfolioData = {
       title: "GPGTC",
       label: "AlgoBiz Innovations",
       period: "2026",
-      summary: "Backend API for a global trade platform covering e-commerce and B2B precision sourcing: products, orders, inventory and reviews, with role-based access."
+      summary: "API for a global trade platform covering e-commerce and B2B precision sourcing: products, orders, inventory and reviews, with role-based access."
     },
     {
       title: "3D Stadium",
       label: "AlgoBiz Innovations",
       period: "2026",
-      summary: "Backend for anonymous multiple-choice assessments, with session-based answer collection, question management and reporting analytics."
+      summary: "Platform for anonymous multiple-choice assessments, with session-based answer collection, question management and reporting analytics."
     },
     {
       title: "MMM LMS",
       label: "AlgoBiz Innovations",
       period: "2026",
-      summary: "Backend for a forex and trading education platform on web and mobile, built for the UAE market."
+      summary: "Forex and trading education platform on web and mobile, built for the UAE market."
     },
     {
       title: "Talrop ERP",
@@ -109,7 +109,7 @@ export const portfolioData = {
       ]
     }
   ],
-  // Other AlgoBiz backend work, shown by name only.
+  // Other AlgoBiz work, shown by name only.
   otherProjects: [
     "Neo Lenses",
     "Orcas",

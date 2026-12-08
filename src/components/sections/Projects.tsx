@@ -51,7 +51,7 @@ const Projects = () => {
             ))}
 
             <div className="border-t px-4 py-12 md:px-8">
-                <h3 className="text-xs uppercase tracking-[0.2em] text-primary">More backend work at AlgoBiz</h3>
+                <h3 className="text-xs uppercase tracking-[0.2em] text-primary">More work at AlgoBiz</h3>
                 <ul className="mt-8 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
                     {portfolioData.otherProjects.map((name) => (
                         <li key={name} className="flex items-center gap-3 border-b py-4 text-sm uppercase">
