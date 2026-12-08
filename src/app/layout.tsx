@@ -15,8 +15,8 @@ const mono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ambady A | Backend Developer",
-  description: "Portfolio of Ambady A, a Backend Developer specializing in Python, Django, and FastAPI.",
+  title: "Ambady A | Full Stack Developer",
+  description: "Portfolio of Ambady A, a Full Stack Developer specializing in Python, Django, FastAPI, Next.js, and DevOps.",
   icons: {
     icon: "/favicon-red.svg",
   },
