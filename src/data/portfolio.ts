@@ -1,5 +1,7 @@
 export const portfolioData = {
   name: "Ambady A",
+  fullName: "Ambady Mattathil",
+  siteUrl: "https://ambady.space",
   location: "Changanacherry, Kerala, India",
   email: "ambadyanilkumar586@gmail.com",
   phone: "+91 8138853946",

@@ -11,9 +11,11 @@ const Hero = () => {
             <Wasteland />
 
             <h1
-                aria-label={portfolioData.name}
                 className="relative flex justify-between px-3 pt-16 font-display text-[14.5vw] leading-none md:px-4"
             >
+                <span className="sr-only">
+                    {portfolioData.fullName} ({portfolioData.name}), Full Stack Developer
+                </span>
                 {firstName.split("").map((letter, i) => (
                     <span
                         key={i}
