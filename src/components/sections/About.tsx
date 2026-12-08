@@ -8,7 +8,7 @@ const About = () => {
             <div className="relative h-[75svh] lg:order-2 lg:h-auto">
                 <Image
                     src={portfolioData.image}
-                    alt={portfolioData.name}
+                    alt={`${portfolioData.fullName}, Full Stack Developer`}
                     fill
                     sizes="(min-width: 1024px) 50vw, 100vw"
                     className="object-cover object-[50%_20%] brightness-[0.65]"
@@ -22,6 +22,7 @@ const About = () => {
 
             <Reveal className="flex flex-col justify-center px-6 py-16 md:px-12">
                 <h2 className="font-display text-5xl uppercase md:text-7xl">Story</h2>
+                <p className="mt-6 text-sm uppercase tracking-widest text-primary">{portfolioData.fullName}</p>
                 <p className="mt-8 max-w-xl text-sm uppercase leading-7 tracking-wide text-muted-foreground">
                     {portfolioData.summary}
                 </p>
