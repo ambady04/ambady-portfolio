@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 // Code-drawn cover art, one per project, cycled if more are added.
 const covers = [
     "bg-[repeating-linear-gradient(90deg,transparent_0_46px,rgb(255_42_31/0.35)_46px_47px),repeating-linear-gradient(0deg,transparent_0_46px,rgb(255_42_31/0.35)_46px_47px),radial-gradient(circle_at_50%_60%,#7a1009,#0a0303_70%)]",
-    "bg-[repeating-linear-gradient(45deg,transparent_0_46px,rgb(255_42_31/0.35)_46px_47px),repeating-linear-gradient(-45deg,transparent_0_46px,rgb(255_42_31/0.35)_46px_47px),radial-gradient(circle_at_50%_50%,#7a1009,#0a0303_70%)]",
+    "bg-[radial-gradient(circle,rgb(255_42_31/0.6)_2px,transparent_2.5px),radial-gradient(circle_at_50%_50%,#7a1009,#0a0303_70%)] bg-[length:24px_24px,100%_100%]",
 ];
 
 const Projects = () => {

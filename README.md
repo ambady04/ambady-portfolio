@@ -1,6 +1,6 @@
 # Ambady A | Portfolio
 
-Personal portfolio of Ambady A, Backend Developer ([ambady.space](https://ambady.space)). A single-page, dark, red-themed site with a cinematic layout.
+Personal portfolio of Ambady A, Backend Lead ([ambady.space](https://ambady.space)). A single-page, dark, red-themed site with a cinematic layout.
 
 ## Sections
 
