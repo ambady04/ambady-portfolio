@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import Image from "next/image";
 import { Search, ChevronDown, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -274,9 +275,12 @@ const CountryCodeSelect: React.FC<CountryCodeSelectProps> = ({
                 className="flex items-center justify-between bg-foreground/5 border border-foreground/10 px-4 py-4 rounded-2xl hover:bg-foreground/10 hover:border-primary/50 transition-all cursor-pointer text-foreground w-full sm:w-[130px] md:w-[160px]"
             >
                 <div className="flex items-center gap-3 overflow-hidden">
-                    <img
+                    <Image
                         src={`https://flagcdn.com/w40/${selectedCountry.iso}.png`}
                         alt={selectedCountry.name}
+                        width={24}
+                        height={16}
+                        unoptimized
                         className="w-6 h-4 object-cover rounded-[2px] shadow-sm flex-shrink-0"
                     />
                     <span className="text-sm font-bold truncate">{selectedCountry.code}</span>
@@ -320,9 +324,12 @@ const CountryCodeSelect: React.FC<CountryCodeSelectProps> = ({
                                     )}
                                 >
                                     <div className="flex items-center gap-3">
-                                        <img
+                                        <Image
                                             src={`https://flagcdn.com/w40/${country.iso}.png`}
                                             alt={country.name}
+                                            width={32}
+                                            height={20}
+                                            unoptimized
                                             className="w-8 h-5 object-cover rounded-[2px] shadow-sm flex-shrink-0"
                                         />
                                         <div className="flex flex-col">

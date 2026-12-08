@@ -1,162 +1,65 @@
-"use client";
-
-import React, { useEffect, useRef } from "react";
+import Reveal from "@/components/effects/Reveal";
+import SectionLabel from "@/components/effects/SectionLabel";
 import { portfolioData } from "@/data/portfolio";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ExternalLink, Layers } from "lucide-react";
-import SplitText from "../reactbits/SplitText";
-import ShinyText from "../reactbits/ShinyText";
+import { cn } from "@/lib/utils";
 
-gsap.registerPlugin(ScrollTrigger);
+// Code-drawn cover art, one per project, cycled if more are added.
+const covers = [
+    "bg-[repeating-linear-gradient(90deg,transparent_0_46px,rgb(255_42_31/0.35)_46px_47px),repeating-linear-gradient(0deg,transparent_0_46px,rgb(255_42_31/0.35)_46px_47px),radial-gradient(circle_at_50%_60%,#7a1009,#0a0303_70%)]",
+    "bg-[repeating-linear-gradient(45deg,transparent_0_46px,rgb(255_42_31/0.35)_46px_47px),repeating-linear-gradient(-45deg,transparent_0_46px,rgb(255_42_31/0.35)_46px_47px),radial-gradient(circle_at_50%_50%,#7a1009,#0a0303_70%)]",
+];
 
 const Projects = () => {
-    const sectionRef = useRef<HTMLElement>(null);
-    const headerRef = useRef<HTMLDivElement>(null);
-    const projectCards = useRef<HTMLDivElement[]>([]);
-
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            // Animate Header
-            gsap.fromTo(
-                headerRef.current,
-                { y: 30, opacity: 0 },
-                {
-                    y: 0,
-                    opacity: 1,
-                    duration: 0.6,
-                    ease: "power2.out",
-                    scrollTrigger: {
-                        trigger: headerRef.current,
-                        start: "top 95%",
-                    }
-                }
-            );
-
-            projectCards.current.forEach((card, index) => {
-                // Card Entrance - Scale + Rotation
-                gsap.fromTo(
-                    card,
-                    { scale: 0.8, opacity: 0, rotationY: 15 },
-                    {
-                        scale: 1,
-                        opacity: 1,
-                        rotationY: 0,
-                        duration: 0.6,
-                        ease: "power4.out",
-                        scrollTrigger: {
-                            trigger: card,
-                            start: "top 95%",
-                        },
-                        delay: index * 0.1,
-                    }
-                );
-
-                // Internal Stagger
-                const items = card.querySelectorAll(".proj-content > *");
-                gsap.fromTo(
-                    items,
-                    { y: 30, opacity: 0 },
-                    {
-                        y: 0,
-                        opacity: 1,
-                        duration: 0.4,
-                        stagger: 0.05,
-                        ease: "power2.out",
-                        scrollTrigger: {
-                            trigger: card,
-                            start: "top 90%",
-                        },
-                        delay: (index * 0.1) + 0.2
-                    }
-                );
-            });
-        }, sectionRef);
-
-        return () => ctx.revert();
-    }, []);
-
-    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-        const cards = projectCards.current;
-        for (const card of cards) {
-            if (!card) continue;
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            card.style.setProperty("--mouse-x", `${x}px`);
-            card.style.setProperty("--mouse-y", `${y}px`);
-        }
-    };
-
     return (
-        <section
-            id="projects"
-            ref={sectionRef}
-            className="py-16 md:py-24 px-6 max-w-7xl mx-auto border-t border-foreground/5"
-            onMouseMove={handleMouseMove}
-        >
-            <div ref={headerRef} className="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8 w-full max-w-5xl mx-auto px-4">
-                <div>
-                    <div className="mb-4 flex items-center gap-2">
-                        <span className="w-8 h-[1px] bg-primary"></span>
-                        <ShinyText
-                            text="Selected Works"
-                            className="text-sm font-bold uppercase tracking-[0.3em] text-primary"
-                            color="var(--primary)"
-                        />
-                    </div>
-                    <SplitText
-                        text="Engineering Impact."
-                        className="text-3xl md:text-5xl font-bold tracking-tighter text-foreground"
-                        delay={30}
-                        duration={0.4}
-                    />
-                </div>
-            </div>
+        <section id="projects">
+            <SectionLabel>Projects</SectionLabel>
 
-            <div className="grid md:grid-cols-2 gap-8">
-                {portfolioData.projects.map((project, index) => (
+            {portfolioData.projects.map((project, i) => (
+                <article key={project.title} className="grid border-t lg:grid-cols-2">
                     <div
-                        key={index}
-                        ref={(el) => { if (el) projectCards.current[index] = el; }}
-                        className="group relative p-4 md:p-8 bg-card border border-foreground/5 rounded-3xl md:rounded-[2.5rem] overflow-hidden hover:border-primary/40 transition-all duration-700"
+                        aria-hidden
+                        className={cn("relative min-h-72", covers[i % covers.length], i % 2 === 1 && "lg:order-2")}
                     >
-                        {/* Spotlight Effect overlay */}
-                        <div
-                            className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30"
-                            style={{
-                                background: `radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(var(--primary-hex), 0.25), transparent 40%)`
-                            }}
-                        />
-
-                        {/* Background Gradient */}
-                        <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[80px] rounded-full translate-x-1/2 -translate-y-1/2 group-hover:bg-primary/20 transition-all duration-700" />
-
-                        <div className="relative z-10 proj-content">
-                            <div className="flex items-center justify-between mb-8">
-                                <div className="p-4 bg-primary/10 rounded-2xl text-primary group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
-                                    <Layers size={24} />
-                                </div>
-                                <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground border border-foreground/10 px-4 py-1 rounded-full">
-                                    {project.period}
-                                </p>
-                            </div>
-
-                            <h4 className="text-2xl md:text-3xl font-bold text-foreground mb-4 group-hover:text-primary transition-colors break-words">
-                                {project.title}
-                            </h4>
-
-                            <ul className="space-y-3 mb-8">
-                                {project.description.slice(0, 3).map((item, i) => (
-                                    <li key={i} className="text-muted-foreground text-sm flex gap-3 line-clamp-2">
-                                        <span className="text-primary font-bold opacity-50">•</span>
-                                        {item}
-                                    </li>
+                        <span className="absolute inset-0 flex items-center justify-center font-display text-[9rem] leading-none md:text-[14rem]">
+                            {String(i + 1).padStart(2, "0")}
+                        </span>
+                    </div>
+                    <Reveal className="px-6 py-12 md:px-12 md:py-20">
+                        <p className="text-xs uppercase tracking-widest text-primary">{project.label ?? "Period"} / {project.period}</p>
+                        <h3 className="mt-4 font-display text-2xl uppercase leading-tight md:text-4xl">{project.title}</h3>
+                        {project.summary && (
+                            <p className="mt-8 max-w-xl border-t pt-6 text-sm leading-7 text-muted-foreground">{project.summary}</p>
+                        )}
+                        {project.description && (
+                            <ul className="mt-8 text-sm leading-6 text-muted-foreground">
+                                {project.description.map((line) => (
+                                    <li key={line} className="border-t py-3">{line}</li>
                                 ))}
                             </ul>
-                        </div>
-                    </div>
-                ))}
+                        )}
+                        {project.links && (
+                            <div className="mt-8 flex flex-wrap gap-6">
+                                {project.links.map(({ name, href }) => (
+                                    <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="bracket-link">
+                                        {name}
+                                    </a>
+                                ))}
+                            </div>
+                        )}
+                    </Reveal>
+                </article>
+            ))}
+
+            <div className="border-t px-4 py-12 md:px-8">
+                <h3 className="text-xs uppercase tracking-[0.2em] text-primary">More backend work at AlgoBiz</h3>
+                <ul className="mt-8 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+                    {portfolioData.otherProjects.map((name) => (
+                        <li key={name} className="flex items-center gap-3 border-b py-4 text-sm uppercase">
+                            <span aria-hidden className="size-1 shrink-0 bg-primary" />
+                            {name}
+                        </li>
+                    ))}
+                </ul>
             </div>
         </section>
     );

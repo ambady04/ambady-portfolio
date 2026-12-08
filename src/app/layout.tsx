@@ -1,26 +1,26 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Dela_Gothic_One, Space_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const display = Dela_Gothic_One({
+  variable: "--font-dela",
+  weight: "400",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const mono = Space_Mono({
+  variable: "--font-space-mono",
+  weight: ["400", "700"],
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Ambady A | Full-Stack Developer",
-  description: "Portfolio of Ambady A, a Full-Stack Developer specializing in Python, Next.js, and React.",
+  title: "Ambady A | Backend Developer",
+  description: "Portfolio of Ambady A, a Backend Developer specializing in Python, Django, and FastAPI.",
   icons: {
-    icon: "/favicon.svg",
+    icon: "/favicon-red.svg",
   },
 };
-
-import { ThemeProvider } from "@/components/ThemeProvider";
 
 export default function RootLayout({
   children,
@@ -28,18 +28,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased selection:bg-primary/30 selection:text-white`}
-      >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
+    <html lang="en" data-scroll-behavior="smooth">
+      <body className={`${display.variable} ${mono.variable} antialiased`}>
+        {children}
       </body>
     </html>
   );
