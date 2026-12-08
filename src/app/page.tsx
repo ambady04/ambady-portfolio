@@ -1,15 +1,15 @@
 "use client";
 
+import { useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
-import Experience from "@/components/sections/Experience";
-import Projects from "@/components/sections/Projects";
 import Skills from "@/components/sections/Skills";
+import Experience from "@/components/sections/Experience";
+import Stats from "@/components/sections/Stats";
+import Projects from "@/components/sections/Projects";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/Footer";
-import CustomCursor from "@/components/CustomCursor";
-import { useEffect } from "react";
 
 export default function Home() {
   useEffect(() => {
@@ -17,22 +17,22 @@ export default function Home() {
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
     }
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
 
   return (
-    <main className="bg-background text-foreground min-h-screen overflow-x-hidden">
-      <CustomCursor />
+    <>
       <Navbar />
-      <Hero />
-      <div className="relative z-10 bg-background">
+      <main>
+        <Hero />
         <About />
-        <Experience />
-        <Projects />
         <Skills />
+        <Experience />
+        <Stats />
+        <Projects />
         <Contact />
-        <Footer />
-      </div>
-    </main>
+      </main>
+      <Footer />
+    </>
   );
 }
