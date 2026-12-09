@@ -130,7 +130,7 @@ const Contact = () => {
 
                         <button
                             disabled={status === "sending" || status === "success"}
-                            className="w-full cursor-pointer bg-primary py-4 text-sm font-bold uppercase tracking-widest text-black transition-colors hover:bg-foreground disabled:cursor-not-allowed disabled:opacity-70"
+                            className="w-full cursor-pointer bg-[#b3140c] py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors hover:bg-[#c2160d] disabled:cursor-not-allowed disabled:opacity-70"
                         >
                             {status === "sending" ? "Sending..." : status === "success" ? "Sent successfully" : "Send message"}
                         </button>
